@@ -150,7 +150,7 @@ defmodule Jido.Connect.Google.Drive.Actions.Write do
       label("Update file metadata")
 
       description(
-        "Update Google Drive file metadata such as name, description, parents, or starred state."
+        "Update Google Drive file metadata. Provide the destination and current file metadata to replace its parents."
       )
 
       handler(Jido.Connect.Google.Drive.Handlers.Actions.UpdateFile)
@@ -168,6 +168,20 @@ defmodule Jido.Connect.Google.Drive.Actions.Write do
         field(:starred, :boolean)
         field(:add_parents, :string)
         field(:remove_parents, :string)
+
+        field(:destination_id, :string, description: "Folder ID to set as the sole parent.")
+
+        field(:source_name, :string, description: "Current file name for parent replacement.")
+        field(:source_kind, :string, enum: ["file", "folder"])
+
+        field(:source_parents, {:array, :string},
+          description: "Current parent IDs of the source."
+        )
+
+        field(:destination_parents, {:array, :string},
+          description: "Current parent IDs of the destination, required when moving a folder."
+        )
+
         field(:fields, :string)
         field(:supports_all_drives, :boolean, default: false)
       end
